@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At growing-party count one, the party list has three entries of size one and total mode count three.",
+      "clause": "early-time-configuration",
+      "conclusion": "The three-party partition function uses the one-growing, two-single-mode family that defines the early-time entropy.",
+      "definitions": "The first entry of the party list is the count for party A, and the two remaining entries specify one mode each.",
+      "dependencies": "The family uses finite three-by-three replica indices and the Gaussian kernel specified in the accompanying definitions.",
+      "hypotheses": "The state is pure, bosonic and fully symmetric, with real position coordinates and the prescribed squeeze parameter.",
+      "nonvacuity": "There is a physical party list for every positive natural, including arbitrary large growing-party mode counts.",
+      "quantifiers": "The replica order is fixed at three. The only varying party size is the positive natural growing-party mode count.",
+      "scope_and_credit": "Section 6 introduces the two-single-mode arrangement as the common setting of Camargo and Nishida’s two expectations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At squeeze one the two off-diagonal numerator terms vanish. The denominator remains positive since the total mode count is at least three.",
+      "clause": "symmetric-precision",
+      "conclusion": "Both square-root radicands, the minus sign, the square of the total count and the denominator agree with the frozen formula.",
+      "definitions": "The diagonal is the squeeze parameter. The entry off the diagonal is the negative-branch expression with the product of two square roots and the stated denominator.",
+      "dependencies": "The matrix entries use the sum of party sizes and real square roots. The real precision choice is Camargo and Nishida’s equation 3.1.",
+      "hypotheses": "At the specified mode counts the total is at least three and the physical squeeze is at least one. The integer count is cast to the reals for subtraction in the formula.",
+      "nonvacuity": "The radicands are nonnegative and the denominator is positive for all mode counts and squeezes in the physical domain.",
+      "quantifiers": "The precision matrix is fixed separately for each real squeeze and for each total mode count of the family.",
+      "scope_and_credit": "The matrix definition comes from Section 3.1 of the original paper and applies to every cut of this same fully symmetric state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the unsqueezed point the precision is the identity and the kernel is the product-state Gaussian kernel.",
+      "clause": "normalized-density",
+      "conclusion": "The determinant of the matrix divided by pi appears under a square root and the two quadratic forms have a common negative factor of one half.",
+      "definitions": "The dependent pair mode type labels a party and its local mode. The quadratic function sums each coordinate times the corresponding matrix-vector entry.",
+      "dependencies": "The definition specializes the pure-state Gaussian density of equation 2.22 and uses the matrix supplied by equation 3.1.",
+      "hypotheses": "The state uses a real symmetric precision matrix, so both position vectors use the same matrix in the exponent.",
+      "nonvacuity": "The source precision is positive definite on the physical domain, so the determinant normalization is real and positive.",
+      "quantifiers": "For each party list and squeeze the kernel accepts two real vectors indexed by the same mode set.",
+      "scope_and_credit": "Camargo and Nishida supply the normalization and the Gaussian density. The mode index is a coordinate realization of their party decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single replica each twist is the identity and the integral specializes to the trace of the normalized density.",
+      "clause": "replica-contraction",
+      "conclusion": "The Lebesgue integral of the product of normalized kernels uses exactly the party-wise substitution displayed in the manuscript.",
+      "definitions": "For each party the primed vector in a replica takes the coordinate with the same local label from the replica selected by that party’s permutation.",
+      "dependencies": "The finite product and real volume realize the continuous contraction of equations 2.24 through 2.29 after imposing the index constraints.",
+      "hypotheses": "Each twist is a permutation of the finite replica type. All party and local mode indices belong to the prescribed finite lists.",
+      "nonvacuity": "Both replica types used here have positive finite cardinality, and the positive-definite Gaussian contractions yield finite positive partition functions.",
+      "quantifiers": "The product is over every replica in the chosen finite replica type and the integral is over every real unprimed coordinate.",
+      "scope_and_credit": "The original authors define the twist contraction in equations 2.3 through 2.7 and explain its continuous-coordinate interpretation in Section 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor wraps its last coordinate back to the first, preserving a permutation on the full replica set.",
+      "clause": "replica-twists",
+      "conclusion": "The two independent cyclic rotations act on the same nine replica labels as the source permutations, and the cut definitions use the order-three entropy cycle.",
+      "definitions": "A and B rotate the first and second cyclic coordinates respectively and C acts identically. A cut rotates the first block and leaves the second fixed.",
+      "dependencies": "The shifts are realized by finite cyclic rotation and product permutations. Equation 2.1 and equations 2.3 through 2.7 supply the corresponding replica conventions.",
+      "hypotheses": "Each rotation is the cyclic successor with wraparound. Each rotation preserves the local mode label when drawing the primed coordinate.",
+      "nonvacuity": "Nine triple replicas and three cut replicas give actual finite products for every admissible party size and squeeze.",
+      "quantifiers": "The three-party replica type has nine elements and each two-party replica type has three elements, all at fixed replica order three.",
+      "scope_and_credit": "The original paper gives the unit-step cycles explicitly. The Chinese wording states the unit step, and the English wording follows the cyclic-shift convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single-replica partition function equals one by trace normalization, so the replica-normalizing denominator is one for all four terms.",
+      "clause": "genuine-entropy",
+      "conclusion": "Order-three entropy contributes negative one sixth times the triple logarithm. Subtracting half of each cut entropy contributes positive one quarter times each cut logarithm.",
+      "definitions": "The ordered cut sizes are growing count plus one against one, two against the growing count, and one plus the growing count against one.",
+      "dependencies": "The coefficients follow by applying equation 2.1 at replica order three and applying the three-cut subtraction of equation 2.10.",
+      "hypotheses": "Natural logarithms apply to the normalized positive partition functions of the prescribed real Gaussian state.",
+      "nonvacuity": "The two equal-size cuts legitimately appear twice as separate cuts. Every term is defined on the same nonempty family of states.",
+      "quantifiers": "The expression uses one triple contraction and all three two-block contractions for each positive mode count and squeeze.",
+      "scope_and_credit": "The subtraction convention and Gaussian replica definitions are due to the original paper, with all three cuts retained in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strong interval includes its lower endpoint. The weak interval excludes both endpoints, and a first index of zero corresponds to one mode.",
+      "clause": "pointwise-large-mode-limit",
+      "conclusion": "The natural-index sequence must converge to the value of the same function at each fixed squeeze in the specified union.",
+      "definitions": "The Lean sequence at the natural-number at-top filter uses the index plus one, which enumerates all positive growing-party mode counts.",
+      "dependencies": "The two arrows in Section 6 are formalized as limits with respect to growing party size, using real neighborhood convergence at the resulting value.",
+      "hypotheses": "The squeeze is at least the strong threshold or lies strictly between one and one plus the positive width. The strong threshold exceeds one.",
+      "nonvacuity": "The strong range is unbounded and every positive width gives a nonempty interval immediately to the right of one.",
+      "quantifiers": "One function and two thresholds are existentially quantified before the universal quantifier over fixed real squeeze values.",
+      "scope_and_credit": "Equations 6.2 and 6.3 refer to the same early-time family. The formalization reads their growing-mode arrows pointwise in squeeze before the endpoint asymptotics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-infinity filter eventually lies above the tail threshold, with positive squeeze and nonzero inverse-fourth comparison value.",
+      "clause": "strong-squeezing-expansion",
+      "conclusion": "The logarithm has coefficient negative one sixth, the natural logarithm of eight thirds has coefficient positive one twelfth, and the inverse-square term has denominator twelve and a minus sign.",
+      "definitions": "The Big O expression compares the signed remainder after subtracting all three displayed terms with the inverse fourth power of squeeze.",
+      "dependencies": "Equation 6.2 states the expansion. Equation 3.9 supplies the finite-mode motivation, and the formal statement uses the real at-top Big O relation.",
+      "hypotheses": "The threshold ensures that the pointwise limit defines the function on a full real at-top tail, where squeeze is positive.",
+      "nonvacuity": "An unbounded strong tail and a nonzero comparison function make the error estimate a substantive bound on the pointwise limiting function.",
+      "quantifiers": "The real variable tends to positive infinity after the common limit function is fixed by the pointwise mode limit on the tail.",
+      "scope_and_credit": "Camargo and Nishida present this as their early-time expectation at large squeeze. The theorem about fixed positive tripartitions in equation 3.8 concerns a different limit and leading order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The squeeze equals one only at the excluded endpoint. The quadratic comparison is nonzero on the punctured right interval.",
+      "clause": "weak-squeezing-expansion",
+      "conclusion": "The reference function has coefficient negative three sixteenths and exponent two, and the ratio of the limiting function to this reference tends to one from the right.",
+      "definitions": "Asymptotic equivalence uses the right neighborhood within the open ray above one and compares with the negative quadratic in the displacement from one.",
+      "dependencies": "Equation 6.3 is the source of the coefficient. Equation 3.10 motivates it with the finite-mode quadratic, and Lean uses right-hand asymptotic equivalence.",
+      "hypotheses": "The width of the weak range is positive, so the pointwise identification with the limit holds on a right-hand neighborhood.",
+      "nonvacuity": "Points arbitrarily close to one from above belong to the weak range and have a nonzero quadratic reference value.",
+      "quantifiers": "The squeeze approaches one strictly from the right, after the same pointwise large-mode limit function has been obtained.",
+      "scope_and_credit": "The original paper presents the coefficient for the two-single-mode early-time configuration at order three, distinct from the higher-order fixed-mode discussion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e0872065c2fc313ed13e46911122232f898ecf3391e15e462b72eb444d125fd",
+  "repository": "lean4human/L4H-20261211-023008-DDAD-GaussianGenuineMultiEntropyEarlyTimeLargeMode",
+  "reviewer_operation": "site-review-vC2Pgtj9f8nZRFrvu6CmRe1leCP1mBCE-t6elAdtySQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement retains the order-three early-time configuration and both expectations in equations 6.2 and 6.3 of the first arXiv version. The two arrows in growing mode count give a shared pointwise limit at fixed squeeze in the source regimes. The source’s definitions of the real state, finite cyclic contractions, trace normalization and three-cut subtraction are carried into the target. The strong expansion retains its logarithmic, constant and inverse-square terms and its inverse-fourth-power error. The weak expansion retains the negative quadratic coefficient and the approach from the physical side of the endpoint. The reference on printed page 17 to replica order two in connection with equation 3.9 is a slip in the discussion, because the equation, the preceding sentence and both expectations use order three.",
+  "source_digest": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5",
+  "target_id": "proposition"
+}

@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the fully symmetric pure bosonic Gaussian state, fix replica order $n=3$ and let the mode counts in $A,B,C$ be $(m,1,1)$, with $m$ a positive integer. Write $G_m(a)$ for its tripartite genuine Rényi multi-entropy at squeezing parameter $a$.",
+      "id": "early-time-configuration",
+      "lean_fragment": "  let tripartite := fun (m : ℕ) (a : ℝ) =>\n    partition (Fin 3 × Fin 3) [m, 1, 1]\n      (fun k => if k = 0 then Equiv.prodCongr (finRotate 3) (Equiv.refl (Fin 3))\n        else if k = 1 then Equiv.prodCongr (Equiv.refl (Fin 3)) (finRotate 3)\n        else Equiv.refl _) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use natural logarithms. The total number of modes is $N=m+2$ and $a\\ge1$. The real precision matrix $W$ has diagonal $a$ and common off-diagonal entry\n$$\n e^-=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$",
+      "id": "symmetric-precision",
+      "lean_fragment": "  let offDiagonal := fun (a : ℝ) (N : ℕ) =>\n    let t := a ^ 2 - 1\n    (t * ((N : ℝ) - 2) -\n      Real.sqrt t * Real.sqrt (t * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n      (2 * a * ((N : ℝ) - 1))\n  let Mode := fun (parties : List ℕ) => Σ k : Fin parties.length, Fin (parties.get k)\n  let kernel := fun (parties : List ℕ) (a : ℝ) (q qPrime : Mode parties → ℝ) =>\n    let precision : Matrix (Mode parties) (Mode parties) ℝ :=\n      fun i j => if i = j then a else offDiagonal a parties.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized density kernel is $\\rho(x,y)=\\det(W/\\pi)^{1/2}\\exp[-(x^{\\mathsf T}Wx+y^{\\mathsf T}Wy)/2]$. For a finite set of replicas $R$ and party twists $g_P$, the replica partition function is the Lebesgue integral",
+      "id": "normalized-density",
+      "lean_fragment": "  let Mode := fun (parties : List ℕ) => Σ k : Fin parties.length, Fin (parties.get k)\n  let kernel := fun (parties : List ℕ) (a : ℝ) (q qPrime : Mode parties → ℝ) =>\n    let precision : Matrix (Mode parties) (Mode parties) ℝ :=\n      fun i j => if i = j then a else offDiagonal a parties.sum\n    let quadratic := fun (x : Mode parties → ℝ) =>\n      Finset.univ.sum (fun i => x i * Matrix.mulVec precision x i)\n    Real.sqrt (Matrix.det (Real.pi⁻¹ • precision)) *\n      Real.exp (-(quadratic q + quadratic qPrime) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized density kernel is $\\rho(x,y)=\\det(W/\\pi)^{1/2}\\exp[-(x^{\\mathsf T}Wx+y^{\\mathsf T}Wy)/2]$. For a finite set of replicas $R$ and party twists $g_P$, the replica partition function is the Lebesgue integral\n$$\n Z=\\int_{(\\mathbb R^N)^R}\\prod_{r\\in R}\\rho(x_r,y_r)\\,\\prod_{r\\in R}dx_r,\\qquad (y_r)_P=(x_{g_P(r)})_P.\n$$",
+      "id": "replica-contraction",
+      "lean_fragment": "  let partition := fun (R : Type) [Fintype R] (parties : List ℕ)\n      (twist : Fin parties.length → Equiv.Perm R) (a : ℝ) =>\n    MeasureTheory.integral MeasureTheory.volume (fun x : R → Mode parties → ℝ =>\n      Finset.univ.prod (fun i : R =>\n        kernel parties a (x i) (fun p => x (twist p.1 i) p)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $Z_{\\mathrm{tri}}$ use $R=(\\mathbb Z/3\\mathbb Z)^2$, with the twists for $A,B,C$ translating the first coordinate, translating the second coordinate, and acting as the identity, respectively. For $Z_{U:V}$ on a bipartite cut use $R=\\mathbb Z/3\\mathbb Z$, translating by one for $U$ and acting as the identity for $V$. The state is normalized, so its one-replica partition functions equal one. With these conventions",
+      "id": "replica-twists",
+      "lean_fragment": "  let tripartite := fun (m : ℕ) (a : ℝ) =>\n    partition (Fin 3 × Fin 3) [m, 1, 1]\n      (fun k => if k = 0 then Equiv.prodCongr (finRotate 3) (Equiv.refl (Fin 3))\n        else if k = 1 then Equiv.prodCongr (Equiv.refl (Fin 3)) (finRotate 3)\n        else Equiv.refl _) a\n  let bipartite := fun (left right : ℕ) (a : ℝ) =>\n    partition (Fin 3) [left, right]\n      (fun k => if k = 0 then finRotate 3 else Equiv.refl _) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $Z_{\\mathrm{tri}}$ use $R=(\\mathbb Z/3\\mathbb Z)^2$, with the twists for $A,B,C$ translating the first coordinate, translating the second coordinate, and acting as the identity, respectively. For $Z_{U:V}$ on a bipartite cut use $R=\\mathbb Z/3\\mathbb Z$, translating by one for $U$ and acting as the identity for $V$. The state is normalized, so its one-replica partition functions equal one. With these conventions\n$$\n G_m(a)=-\\frac16\\log Z_{\\mathrm{tri}}+\n \\frac14\\bigl(\\log Z_{AB:C}+\\log Z_{BC:A}+\\log Z_{CA:B}\\bigr).\n$$",
+      "id": "genuine-entropy",
+      "lean_fragment": "  let genuine := fun (m : ℕ) (a : ℝ) =>\n    -(1 / 6 : ℝ) * Real.log (tripartite m a) +\n      (1 / 4 : ℝ) * (Real.log (bipartite (m + 1) 1 a) +\n        Real.log (bipartite 2 m a) + Real.log (bipartite (1 + m) 1 a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there are thresholds $A_0>1$ and $\\delta>0$ such that for every fixed $a\\ge A_0$ or $1<a<1+\\delta$ the limit $F(a)=\\lim_{m\\to\\infty}G_m(a)$ exists, and that it satisfies both expansions",
+      "id": "pointwise-large-mode-limit",
+      "lean_fragment": "  ∃ (F : ℝ → ℝ) (A δ : ℝ), 1 < A ∧ 0 < δ ∧\n    (∀ a : ℝ, (A ≤ a ∨ (1 < a ∧ a < 1 + δ)) →\n      Filter.Tendsto (fun m : ℕ => genuine (m + 1) a) Filter.atTop (nhds (F a))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n F(a)=-\\frac16\\log a+\\frac1{12}\\log\\!\\left(\\frac83\\right)-\\frac1{12a^2}+O(a^{-4})\\qquad (a\\to+\\infty)\n$$",
+      "id": "strong-squeezing-expansion",
+      "lean_fragment": "    Asymptotics.IsBigO Filter.atTop\n      (fun a : ℝ => F a - (-(1 / 6 : ℝ) * Real.log a +\n        (1 / 12 : ℝ) * Real.log (8 / 3) - 1 / (12 * a ^ 2)))\n      (fun a : ℝ => (a ^ 4)⁻¹) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n F(a)\\sim-\\frac3{16}(a-1)^2\\qquad (a\\downarrow1).\n$$\nThe small-squeezing relation means that the ratio tends to one as $a$ approaches one from above.",
+      "id": "weak-squeezing-expansion",
+      "lean_fragment": "    Asymptotics.IsEquivalent (nhdsWithin (1 : ℝ) (Set.Ioi 1))\n      F (fun a : ℝ => -(3 / 16 : ℝ) * (a - 1) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-007f045d2fce8230cfba5f7cacc991d42336dc66",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition defines the order-three entropy through normalized Gaussian replica integrals. It states the pointwise large-mode limit on two squeezing ranges and specifies the logarithmic term, constant, inverse-square correction and right-hand quadratic behavior of the same limiting function.",
+      "credit": "Hugo A. Camargo and Mitsuhiro Nishida stated the two early-time expectations in equations 6.2 and 6.3 of version one of their paper. Their fixed-mode calculations in Section 3.2 motivate those expectations and their Sections 2 and 3 supply the state and replica definitions.",
+      "motivation": "The early part of the genuine multi-entropy curve has two single-mode parties and one growing party. The authors used their finite-mode squeezing expansions to predict how this regime behaves at strong squeezing and near the unsqueezed state.",
+      "statement": "For the fully symmetric pure bosonic Gaussian state, fix replica order $n=3$ and let the mode counts in $A,B,C$ be $(m,1,1)$, with $m$ a positive integer. Write $G_m(a)$ for its tripartite genuine Rényi multi-entropy at squeezing parameter $a$.\n\nShow that there are thresholds $A_0>1$ and $\\delta>0$ such that for every fixed $a\\ge A_0$ or $1<a<1+\\delta$ the limit $F(a)=\\lim_{m\\to\\infty}G_m(a)$ exists, and that it satisfies both expansions\n$$\n F(a)=-\\frac16\\log a+\\frac1{12}\\log\\!\\left(\\frac83\\right)-\\frac1{12a^2}+O(a^{-4})\\qquad (a\\to+\\infty)\n$$\nand\n$$\n F(a)\\sim-\\frac3{16}(a-1)^2\\qquad (a\\downarrow1).\n$$\nThe small-squeezing relation means that the ratio tends to one as $a$ approaches one from above.",
+      "title": "Early-time large-mode asymptotics of Gaussian genuine multi-entropy"
+    },
+    "zh": {
+      "contribution": "Lean 命题用归一化高斯副本积分定义三阶真正多熵，要求在两个压缩区间内逐点取得大模数极限，并给出同一极限函数的对数项、常数项、反平方修正及右侧二次首项。",
+      "credit": "Hugo A. Camargo 与 Mitsuhiro Nishida 在论文第一版第六节的第六点二和第六点三式提出两项早期构型预期。第三节第二小节的有限模数计算是预期的依据，第二节和第三节给出高斯态及副本构造。",
+      "motivation": "真正多熵曲线的早期构型有两个单模子系统，第三个子系统的模数增长。原作者根据有限模数下的压缩展开，提出强压缩和无压缩态附近的大模数行为预期。",
+      "statement": "对全对称纯玻色高斯态，固定副本阶数 $n=3$，取 $A,B,C$ 三方的模数为 $(m,1,1)$，其中 $m$ 为正整数。记压缩参数为 $a$ 时的三方真正 Rényi 多熵为 $G_m(a)$。\n\n证明存在阈值 $A_0>1$ 和 $\\delta>0$，使得对每个固定的 $a\\ge A_0$ 或 $1<a<1+\\delta$，极限 $F(a)=\\lim_{m\\to\\infty}G_m(a)$ 存在，并且满足\n$$\n F(a)=-\\frac16\\log a+\\frac1{12}\\log\\!\\left(\\frac83\\right)-\\frac1{12a^2}+O(a^{-4})\\qquad (a\\to+\\infty)\n$$\n以及\n$$\n F(a)\\sim-\\frac3{16}(a-1)^2\\qquad (a\\downarrow1).\n$$\n小压缩的渐近等价表示二者之比在 $a$ 从右侧趋于一时趋于一。",
+      "title": "高斯态早期构型的真正多熵大模数渐近"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023008-DDAD-GaussianGenuineMultiEntropyEarlyTimeLargeMode",
+  "review_scope": {
+    "boundary_cases": "The strong tail includes its threshold. The weak limit approaches one from above along positive squeezing, with the unsqueezed endpoint excluded from that limit domain. One growing-party mode gives the smallest total of three modes.",
+    "correspondence": {
+      "conclusion": "There is one pointwise limit on the specified ranges. At infinity it has the displayed logarithmic, constant and inverse-square terms with inverse-fourth-power error. At one from the right the leading quadratic has coefficient negative three sixteenths.",
+      "correspondence": "The frozen Lean definition uses exactly the real precision entries and cyclic substitutions of the manuscript. Its natural-number limit starts at the first positive mode count, and the two real filters encode the directions and orders of the stated expansions.",
+      "definitions": "Equations 2.1 through 2.7 and 2.10 supply the entropy normalization, cyclic permutations and cut subtraction. Equations 2.22 and 2.24 through 2.29 give the real-kernel specialization and contraction, and equation 3.1 fixes the precision matrix.",
+      "hypotheses": "Replica order is three throughout, the mode counts are a positive integer and two ones, and the real squeezing parameter is fixed while the positive mode count tends to infinity. The included squeezing ranges are a closed tail above one and an open right neighborhood of one.",
+      "reviewer": "site-review-vC2Pgtj9f8nZRFrvu6CmRe1leCP1mBCE-t6elAdtySQ",
+      "scope": "Both claims concern the same order-three early-time pointwise limit. They address the source expectations as asymptotics of that limit function. The fixed-mode large-squeezing conjecture and the two balanced-configuration limits have their own source locations.",
+      "source_statement": "Camargo and Nishida, arXiv 2609.30754 version one, Section 6, printed page 18, equations 6.2 and 6.3. The surrounding text attributes both expectations to the early-time arrangement with two single-mode parties."
+    },
+    "dependencies": "The target imports Mathlib for real matrices, Gaussian integrals as Lebesgue integrals, finite permutations, logarithms, limits and asymptotics. All physical data used in the target are fixed by the manuscript definitions.",
+    "domains": "Mode counts are positive integers in the tripartition. Positions are real, the squeeze parameter is real and at least one on the physical domain, and all three-party and two-party replica sets are finite.",
+    "nonvacuity": "Every real threshold admits an unbounded tail and every positive width admits a nonempty open right interval. The growing mode count ranges over an unbounded sequence of positive integers, and the weak comparison term is nonzero throughout the punctured interval.",
+    "preparer": "site-publication-007f045d2fce8230cfba5f7cacc991d42336dc66",
+    "reviewer": "site-review-vC2Pgtj9f8nZRFrvu6CmRe1leCP1mBCE-t6elAdtySQ",
+    "source_sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5",
+    "target_digest": "bfea1494866df3fc5b70bc006eb45071327d2f813b23fff698fcc8a511568212"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo A. Camargo",
+      "Mitsuhiro Nishida"
+    ],
+    "locator": "Section 6, printed page 18, equations (6.2) and (6.3) and the surrounding discussion of the early-time configuration. The density, twists and entropy definition are in Sections 2.1, 2.3 and 3.1.",
+    "path": "README.md",
+    "prior_credit": "Camargo and Nishida stated the two expectations by taking the coefficients of their finite-mode squeezing expansions to large mode count.",
+    "revision": "007f045d2fce8230cfba5f7cacc991d42336dc66",
+    "sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5"
+  },
+  "source_digest": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5",
+  "sources": {
+    "README.md": {
+      "sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let offDiagonal := fun (a : ℝ) (N : ℕ) =>\n    let t := a ^ 2 - 1\n    (t * ((N : ℝ) - 2) -\n      Real.sqrt t * Real.sqrt (t * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n      (2 * a * ((N : ℝ) - 1))\n  let Mode := fun (parties : List ℕ) => Σ k : Fin parties.length, Fin (parties.get k)\n  let kernel := fun (parties : List ℕ) (a : ℝ) (q qPrime : Mode parties → ℝ) =>\n    let precision : Matrix (Mode parties) (Mode parties) ℝ :=\n      fun i j => if i = j then a else offDiagonal a parties.sum\n    let quadratic := fun (x : Mode parties → ℝ) =>\n      Finset.univ.sum (fun i => x i * Matrix.mulVec precision x i)\n    Real.sqrt (Matrix.det (Real.pi⁻¹ • precision)) *\n      Real.exp (-(quadratic q + quadratic qPrime) / 2)\n  let partition := fun (R : Type) [Fintype R] (parties : List ℕ)\n      (twist : Fin parties.length → Equiv.Perm R) (a : ℝ) =>\n    MeasureTheory.integral MeasureTheory.volume (fun x : R → Mode parties → ℝ =>\n      Finset.univ.prod (fun i : R =>\n        kernel parties a (x i) (fun p => x (twist p.1 i) p)))\n  let tripartite := fun (m : ℕ) (a : ℝ) =>\n    partition (Fin 3 × Fin 3) [m, 1, 1]\n      (fun k => if k = 0 then Equiv.prodCongr (finRotate 3) (Equiv.refl (Fin 3))\n        else if k = 1 then Equiv.prodCongr (Equiv.refl (Fin 3)) (finRotate 3)\n        else Equiv.refl _) a\n  let bipartite := fun (left right : ℕ) (a : ℝ) =>\n    partition (Fin 3) [left, right]\n      (fun k => if k = 0 then finRotate 3 else Equiv.refl _) a\n  let genuine := fun (m : ℕ) (a : ℝ) =>\n    -(1 / 6 : ℝ) * Real.log (tripartite m a) +\n      (1 / 4 : ℝ) * (Real.log (bipartite (m + 1) 1 a) +\n        Real.log (bipartite 2 m a) + Real.log (bipartite (1 + m) 1 a))\n  ∃ (F : ℝ → ℝ) (A δ : ℝ), 1 < A ∧ 0 < δ ∧\n    (∀ a : ℝ, (A ≤ a ∨ (1 < a ∧ a < 1 + δ)) →\n      Filter.Tendsto (fun m : ℕ => genuine (m + 1) a) Filter.atTop (nhds (F a))) ∧\n    Asymptotics.IsBigO Filter.atTop\n      (fun a : ℝ => F a - (-(1 / 6 : ℝ) * Real.log a +\n        (1 / 12 : ℝ) * Real.log (8 / 3) - 1 / (12 * a ^ 2)))\n      (fun a : ℝ => (a ^ 4)⁻¹) ∧\n    Asymptotics.IsEquivalent (nhdsWithin (1 : ℝ) (Set.Ioi 1))\n      F (fun a : ℝ => -(3 / 16 : ℝ) * (a - 1) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "bfea1494866df3fc5b70bc006eb45071327d2f813b23fff698fcc8a511568212"
+  },
+  "target_id": "proposition"
+}
