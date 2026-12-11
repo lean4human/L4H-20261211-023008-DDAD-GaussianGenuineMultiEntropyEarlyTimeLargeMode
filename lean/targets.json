@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023008-DDAD-GaussianGenuineMultiEntropyEarlyTimeLargeMode",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the fully symmetric pure bosonic Gaussian state, fix replica order $n=3$ and let the mode counts in $A,B,C$ be $(m,1,1)$, with $m$ a positive integer. Write $G_m(a)$ for its tripartite genuine Rényi multi-entropy at squeezing parameter $a$.\n\nShow that there are thresholds $A_0>1$ and $\\delta>0$ such that for every fixed $a\\ge A_0$ or $1<a<1+\\delta$ the limit $F(a)=\\lim_{m\\to\\infty}G_m(a)$ exists, and that it satisfies both expansions\n$$\n F(a)=-\\frac16\\log a+\\frac1{12}\\log\\!\\left(\\frac83\\right)-\\frac1{12a^2}+O(a^{-4})\\qquad (a\\to+\\infty)\n$$\nand\n$$\n F(a)\\sim-\\frac3{16}(a-1)^2\\qquad (a\\downarrow1).\n$$\nThe small-squeezing relation means that the ratio tends to one as $a$ approaches one from above.",
+          "title": "Early-time large-mode asymptotics of Gaussian genuine multi-entropy",
+          "value": "Establishes the large-mode limit and its two squeezing asymptotics when both smaller parties have one mode."
+        },
+        "zh": {
+          "statement": "对全对称纯玻色高斯态，固定副本阶数 $n=3$，取 $A,B,C$ 三方的模数为 $(m,1,1)$，其中 $m$ 为正整数。记压缩参数为 $a$ 时的三方真正 Rényi 多熵为 $G_m(a)$。\n\n证明存在阈值 $A_0>1$ 和 $\\delta>0$，使得对每个固定的 $a\\ge A_0$ 或 $1<a<1+\\delta$，极限 $F(a)=\\lim_{m\\to\\infty}G_m(a)$ 存在，并且满足\n$$\n F(a)=-\\frac16\\log a+\\frac1{12}\\log\\!\\left(\\frac83\\right)-\\frac1{12a^2}+O(a^{-4})\\qquad (a\\to+\\infty)\n$$\n以及\n$$\n F(a)\\sim-\\frac3{16}(a-1)^2\\qquad (a\\downarrow1).\n$$\n小压缩的渐近等价表示二者之比在 $a$ 从右侧趋于一时趋于一。",
+          "title": "高斯态早期构型的真正多熵大模数渐近",
+          "value": "确定两个较小子系统各含一个模时的多熵大模数极限及其两端压缩渐近。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hugo A. Camargo",
+          "Mitsuhiro Nishida"
+        ],
+        "locator": "Section 6, printed page 18, equations (6.2) and (6.3) and the surrounding discussion of the early-time configuration. The density, twists and entropy definition are in Sections 2.1, 2.3 and 3.1.",
+        "path": "README.md",
+        "prior_credit": "Camargo and Nishida stated the two expectations by taking the coefficients of their finite-mode squeezing expansions to large mode count.",
+        "revision": "007f045d2fce8230cfba5f7cacc991d42336dc66",
+        "sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5"
+      },
+      "state": "preparing",
+      "target_digest": "bfea1494866df3fc5b70bc006eb45071327d2f813b23fff698fcc8a511568212"
+    }
+  }
 }
