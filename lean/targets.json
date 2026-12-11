@@ -24,6 +24,30 @@
           "value": "确定两个较小子系统各含一个模时的多熵大模数极限及其两端压缩渐近。"
         }
       },
+      "review": {
+        "boundary_cases": "The strong tail includes its threshold. The weak limit approaches one from above along positive squeezing, with the unsqueezed endpoint excluded from that limit domain. One growing-party mode gives the smallest total of three modes.",
+        "correspondence": {
+          "conclusion": "There is one pointwise limit on the specified ranges. At infinity it has the displayed logarithmic, constant and inverse-square terms with inverse-fourth-power error. At one from the right the leading quadratic has coefficient negative three sixteenths.",
+          "correspondence": "The frozen Lean definition uses exactly the real precision entries and cyclic substitutions of the manuscript. Its natural-number limit starts at the first positive mode count, and the two real filters encode the directions and orders of the stated expansions.",
+          "definitions": "Equations 2.1 through 2.7 and 2.10 supply the entropy normalization, cyclic permutations and cut subtraction. Equations 2.22 and 2.24 through 2.29 give the real-kernel specialization and contraction, and equation 3.1 fixes the precision matrix.",
+          "hypotheses": "Replica order is three throughout, the mode counts are a positive integer and two ones, and the real squeezing parameter is fixed while the positive mode count tends to infinity. The included squeezing ranges are a closed tail above one and an open right neighborhood of one.",
+          "reviewer": "site-review-vC2Pgtj9f8nZRFrvu6CmRe1leCP1mBCE-t6elAdtySQ",
+          "scope": "Both claims concern the same order-three early-time pointwise limit. They address the source expectations as asymptotics of that limit function. The fixed-mode large-squeezing conjecture and the two balanced-configuration limits have their own source locations.",
+          "source_statement": "Camargo and Nishida, arXiv 2609.30754 version one, Section 6, printed page 18, equations 6.2 and 6.3. The surrounding text attributes both expectations to the early-time arrangement with two single-mode parties."
+        },
+        "dependencies": "The target imports Mathlib for real matrices, Gaussian integrals as Lebesgue integrals, finite permutations, logarithms, limits and asymptotics. All physical data used in the target are fixed by the manuscript definitions.",
+        "domains": "Mode counts are positive integers in the tripartition. Positions are real, the squeeze parameter is real and at least one on the physical domain, and all three-party and two-party replica sets are finite.",
+        "evidence": {
+          "audit_sha256": "96fc61e29eddf30e13f4a51d3988592a427309a1ccbab2427db8a157df1e598b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e0872065c2fc313ed13e46911122232f898ecf3391e15e462b72eb444d125fd"
+        },
+        "nonvacuity": "Every real threshold admits an unbounded tail and every positive width admits a nonempty open right interval. The growing mode count ranges over an unbounded sequence of positive integers, and the weak comparison term is nonzero throughout the punctured interval.",
+        "preparer": "site-publication-007f045d2fce8230cfba5f7cacc991d42336dc66",
+        "reviewer": "site-review-vC2Pgtj9f8nZRFrvu6CmRe1leCP1mBCE-t6elAdtySQ",
+        "source_sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5",
+        "target_digest": "bfea1494866df3fc5b70bc006eb45071327d2f813b23fff698fcc8a511568212"
+      },
       "source": {
         "authors": [
           "Hugo A. Camargo",
@@ -35,7 +59,7 @@
         "revision": "007f045d2fce8230cfba5f7cacc991d42336dc66",
         "sha256": "9f0f9ba031ff9c8166323bcc257e180d8f53814f1bf76d4e4293af0e9ec22bf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bfea1494866df3fc5b70bc006eb45071327d2f813b23fff698fcc8a511568212"
     }
   }
